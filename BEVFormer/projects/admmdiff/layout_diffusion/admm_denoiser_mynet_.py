@@ -97,10 +97,7 @@ class ADMMDenoiser(nn.Module):
         self.x_history = []
         self.z_history = []
 
-    def forward(self, x, timesteps, sqrt_alpha_t=None, obj_class=None, obj_bbox=None, obj_mask=None, is_valid_obj=None, obj_name=None, last_scheduler_iter = False, **kwargs): #模型输入x：已经稀疏化后的图像（Fx） 所以这个模型本质上就是学会从Fx_gt到x_gt的映射，学会如何从稀疏到稠密。
-
-        # for making first fig, after that, you can note these codes.
-        # 只在最后一次外部迭代时记录（由外部控制）
+    def forward(self, x, timesteps, sqrt_alpha_t=None, obj_class=None, obj_bbox=None, obj_mask=None, is_valid_obj=None, obj_name=None, last_scheduler_iter = False, **kwargs): 
 
         if last_scheduler_iter:
             self.reset_history()
